@@ -1,0 +1,89 @@
+# Site settings
+title: My Blog
+SEOTitle: My Blog
+header-img: img/home-bg.jpg
+email: 3014732944@qq.com
+description: "我的个人博客"
+keyword: "博客, 技术, 生活"
+url: "https://yyzq-dev.github.io" # your host, for absolute URL
+baseurl: "" # for example, '/blog' if your blog hosted on 'host/blog'
+
+
+# Publish posts or collection documents with a future date.
+future: true
+
+
+# SNS settings
+# 只保留你实际拥有的账号，不需要的直接删除或留空即可
+# RSS: true
+# weibo_username: your_weibo
+# zhihu_username: your_zhihu
+github_username: YYZQ-Dev
+# twitter_username: your_twitter
+# facebook_username: your_facebook
+# linkedin_username: your_linkedin
+
+
+# Build settings
+highlighter: rouge
+permalink: pretty
+paginate: 10
+exclude:
+  [
+    "less",
+    "node_modules",
+    "Gruntfile.js",
+    "package.json",
+    "README.md",
+    "README.zh.md",
+  ]
+anchorjs: true # if you want to customize anchor. check out line:181 of `post.html`
+
+# Gems
+plugins: [jekyll-paginate]
+
+
+# Markdown settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
+
+# Disqus settings (评论)
+# 填入你的 disqus_shortname 后，文章与关于页会自动出现评论区
+# disqus_username: your_disqus_shortname
+
+
+# Analytics settings
+# 推荐使用 Google Analytics 4，填入衡量 ID 即可（G-XXXXXXXXXX）
+# ga4_measurement_id: "G-XXXXXXXXXX"
+
+# Google AdSense (可选)
+# 填入后侧栏会显示广告单元；不需要就保持注释
+# adsense_client: "ca-pub-XXXXXXXXXXXXXXXX"
+# adsense_slot: "XXXXXXXXXX"
+
+
+# Sidebar settings
+sidebar: true # whether or not using Sidebar.
+sidebar-about-description: "欢迎来到我的博客 <br> 记录技术与生活"
+sidebar-avatar: /img/avatar-hux.jpg # 换成你自己的头像（本地或绝对 URL）
+
+# Featured tags settings (侧栏标签云)
+featured-tags: true # 是否显示精选标签
+featured-condition-size: 1 # 出现次数大于该值的标签才显示
+
+# Friends settings (友情链接)
+# friends:
+#   - title: Friend's Blog
+#     href: https://example.com
+
+# PWA settings
+service-worker: true # 是否启用离线缓存
+chrome-tab-theme-color: "#0085a1" # 浏览器地址栏/安装后应用的主题色

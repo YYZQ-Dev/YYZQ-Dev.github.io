@@ -1,0 +1,13 @@
+{% comment %}
+    Google AdSense unit - only renders when adsense_client is configured.
+    Set adsense_client and adsense_slot in _config.yml to enable.
+{% endcomment %}
+{% if site.adsense_client %}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle" style="display:block" data-ad-client="{{ site.adsense_client }}"
+     data-ad-slot="{{ site.adsense_slot }}" data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+{% endif %}
