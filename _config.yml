@@ -17,7 +17,7 @@ future: true
 # 只保留你实际拥有的账号，不需要的直接删除或留空即可
 # RSS: true
 # weibo_username: your_weibo
-# zhihu_username: your_zhihu
+zhihu_username: tu-dou-13-47-34
 github_username: YYZQ-Dev
 # twitter_username: your_twitter
 # facebook_username: your_facebook
