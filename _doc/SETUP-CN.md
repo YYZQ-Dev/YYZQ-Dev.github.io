@@ -37,7 +37,7 @@ bundle exec jekyll serve   # 访问 http://localhost:4000
 
 ## 5. 图片
 
-头图放在 `img/` 下，文章 front matter 用 `header-img: img/xxx.jpg` 引用。可复用现有图片，也可替换。PWA 图标在 `pwa/icons/`。
+头图放在 `img/` 下，文章 front matter 用 `: img/xxx.jpg` 引用。可复用现有图片，也可替换。PWA 图标在 `pwa/icons/`。
 
 ## 6. 部署到 GitHub Pages
 

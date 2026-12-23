@@ -83,7 +83,7 @@ title:      "Hello 2015"
 subtitle:   " \"Hello World, Hello Blog\""
 date:       2015-01-29 12:00:00
 author:     "Hux"
-header-img: "img/post-bg-2015.jpg"
+: "img/post-bg-2015.jpg"
 catalog: true
 tags:
     - Life
@@ -279,7 +279,7 @@ Shout out to [@kitian616/jekyll-TeXt-theme](https://github.com/kitian616/jekyll-
 - Improved code block. Long-wanted line number are supported out of the box (thanks for @SmilingParadise's help from Sina Weibo), the default theme is updated to Atom One Dark as well (checkout FQA for how to change to your farovite theme)
 - MathJax support by @Voleking in #80. I choose to use the SVG renderer though. See [Mathjax, kramdown and Octopress](https://www.lucypark.kr/blog/2013/02/25/mathjax-kramdown-and-octopress/) for writing and escaping details.
 - Open Graph Protocol support by @Android-KitKat in #253
-- `header-img-credit` and `header-img-credit-href`
+- `-credit` and `-credit-href`
 - `nav-style: invert` and `header-style: text`
 
 #### V1.7

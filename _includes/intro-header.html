@@ -7,7 +7,7 @@
 <style type="text/css">
     header.intro-header{
         position: relative;
-        background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}');
+        background-image: url('{{ site.baseurl }}/{% if page. %}{{ page. }}{% else %}{{ site. }}{% endif %}');
         background: {{ page.header-bg-css }};
     }
 
@@ -19,6 +19,28 @@
         background: rgba(0,0,0, {{ page.header-mask }});
     }
     {% endif %}
+
+    header.intro-header{
+        overflow: hidden;
+    }
+    header.intro-header .header-video{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        width: 
+        height: 
+        transform: translate(-50%, 
+        z-index: 0;
+    }
+    header.intro-header .header-mask{
+        z-index: 1;
+    }
+    header.intro-header .container{
+        position: relative;
+        z-index: 2;
+    }
 </style>
 {% endif %}
 
@@ -95,6 +117,12 @@
 
 {% if include.type == 'page' %}
 <header class="intro-header" style="background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}')">
+  {% if page.header-video %}
+  <video class="header-video" autoplay loop muted playsinline
+         poster="{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}">
+    <source src="{{ site.baseurl }}/{{ page.header-video }}" type="video/mp4">
+  </video>
+  {% endif %}
   <div class="header-mask"></div>
   <div class="container">
     <div class="row">
