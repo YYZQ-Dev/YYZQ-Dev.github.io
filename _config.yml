@@ -82,7 +82,7 @@ featured-condition-size: 1 # 出现次数大于该值的标签才显示
 # Friends settings (友情链接)
 friends:
   - title: Friend's Blog
-    href: https://example.com
+    href: https://yyzq-dev.github.io
 
 # PWA settings
 service-worker: true # 是否启用离线缓存
