@@ -90,13 +90,12 @@ featured-tags: true # 是否显示精选标签
 featured-condition-size: 1 # 出现次数大于该值的标签才显示
 
 # Friends settings (友情链接)
-# 支持字段：name/title、link/href、avatar、desc、rss（后三项可选）
+# 支持字段：name/title、link/href、avatar、desc（后两项可选）
 friends:
   - name: EndlessLiu
     link: https://endlessliu.github.io
     avatar: https://endlessliu.github.io/img/avatar.webp
     desc: 记录计算机学习、马拉松奔跑与日常生活的痕迹
-    rss: https://endlessliu.github.io/atom.xml
 
 # PWA settings
 service-worker: true # 是否启用离线缓存
