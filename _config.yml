@@ -63,6 +63,7 @@ giscus_category: "General"
 giscus_category_id: "DIC_kwDOWdcGTM4DOP3B"
 giscus_mapping: "url"
 giscus_lang: "zh-CN"
+giscus_theme: "light" # 评论区配色：light / dark / preferred_color_scheme 等
 
 # Disqus settings (评论，备用)
 # 填入你的 disqus_shortname 后启用；已启用 Giscus 时不会加载 Disqus
