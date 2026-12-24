@@ -3,11 +3,6 @@
 [My Blog](https://yyzq-dev.github.io)
 ================================
 
-> The original Jekyll blog and theme, preserved at [huxpro.github.io](https://huxpro.github.io). For Hux's current website, visit [hux.pro](https://hux.pro).
-
-![](https://yyzq-dev.github.io/img/blog-desktop.jpg)
-
-
 [User Manual 👉](_doc/Manual.md)
 --------------------------------------------------
 
@@ -33,7 +28,7 @@ To modify the theme, you will need [Grunt](https://gruntjs.com/). There are numb
 
 Yes, they were inherited and are extremely old-fashioned. There is no modularization and transpilation, etc.
 
-Critical Jekyll-related code are located in `_include/` and `_layouts/`. Most of them are [Liquid](https://github.com/Shopify/liquid/wiki) templates.
+Critical Jekyll-related code are located in `_includes/` and `_layouts/`. Most of them are [Liquid](https://github.com/Shopify/liquid/wiki) templates.
 
 This theme uses the default code syntax highlighter of jekyll, [Rouge](http://rouge.jneen.net/), which is compatible with Pygments theme so just pick any pygments theme css (e.g. from [here](http://jwarby.github.io/jekyll-pygments-themes/languages/javascript.html) and replace the content of `highlight.less`.
 
