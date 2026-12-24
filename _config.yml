@@ -55,8 +55,17 @@ kramdown:
       start_line: 1
 
 
-# Disqus settings (评论)
-# 填入你的 disqus_shortname 后，文章与关于页会自动出现评论区
+# Giscus settings (评论，基于 GitHub Discussions，推荐)
+# 参数来自 https://giscus.app/ ，填入后文章与关于页会自动出现评论区
+giscus_repo: "YYZQ-Dev/YYZQ-Dev.github.io"
+giscus_repo_id: "R_kgDOWdcGTA"
+giscus_category: "General"
+giscus_category_id: "DIC_kwDOWdcGTM4DOP3B"
+giscus_mapping: "url"
+giscus_lang: "zh-CN"
+
+# Disqus settings (评论，备用)
+# 填入你的 disqus_shortname 后启用；已启用 Giscus 时不会加载 Disqus
 # disqus_username: your_disqus_shortname
 
 
