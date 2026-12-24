@@ -1,9 +1,11 @@
-[Hux Blog](https://huxpro.github.io)
+本站主题基于 Hux 的开源项目 Hux Blog，特此致谢。
+
+[My Blog](https://yyzq-dev.github.io)
 ================================
 
 > The original Jekyll blog and theme, preserved at [huxpro.github.io](https://huxpro.github.io). For Hux's current website, visit [hux.pro](https://hux.pro).
 
-![](https://huxpro.github.io/img/blog-desktop.jpg)
+![](https://yyzq-dev.github.io/img/blog-desktop.jpg)
 
 
 [User Manual 👉](_doc/Manual.md)
