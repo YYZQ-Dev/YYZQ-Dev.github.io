@@ -79,7 +79,7 @@ sidebar-avatar: /img/avatar-hux.jpg # 换成你自己的头像（本地或绝对
 featured-tags: true # 是否显示精选标签
 featured-condition-size: 1 # 出现次数大于该值的标签才显示
 
-Friends settings (友情链接)
+# Friends settings (友情链接)
 friends:
   - title: Friend's Blog
     href: https://example.com
