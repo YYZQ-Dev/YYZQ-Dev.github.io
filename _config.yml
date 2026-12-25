@@ -61,7 +61,7 @@ giscus_repo: "YYZQ-Dev/YYZQ-Dev.github.io"
 giscus_repo_id: "R_kgDOWdcGTA"
 giscus_category: "General"
 giscus_category_id: "DIC_kwDOWdcGTM4DOP3B"
-giscus_mapping: "url"
+giscus_mapping: "pathname"
 giscus_lang: "zh-CN"
 giscus_theme: "light" # 评论区配色：light / dark / preferred_color_scheme 等
 
