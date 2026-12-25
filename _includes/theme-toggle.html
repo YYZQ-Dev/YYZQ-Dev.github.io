@@ -1,0 +1,228 @@
+<!-- Day / Night theme toggle -->
+<script>
+(function () {
+  var KEY = 'blog-theme';
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  var theme = saved === 'dark' ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+
+  function updateMeta(t) {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#161b22' : '#0085a1');
+  }
+  function syncGiscus(t) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe || !iframe.contentWindow) return;
+    try {
+      iframe.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: t === 'dark' ? 'dark' : 'light' } } },
+        'https://giscus.app'
+      );
+    } catch (e) {}
+  }
+  function setTheme(t) {
+    theme = t;
+    root.setAttribute('data-theme', theme);
+    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    updateMeta(theme);
+    syncGiscus(theme);
+    var btn = document.querySelector('.theme-toggle a');
+    if (btn) {
+      var label = theme === 'dark' ? '切换到日间模式' : '切换到夜间模式';
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-label', label);
+    }
+  }
+  updateMeta(theme);
+
+  function bind() {
+    var btn = document.querySelector('.theme-toggle a');
+    if (!btn) return;
+    setTheme(theme);
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setTheme(theme === 'dark' ? 'light' : 'dark');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+
+  // Giscus iframe loads asynchronously: apply saved dark theme once ready.
+  if (theme === 'dark') {
+    var tries = 0;
+    var timer = setInterval(function () {
+      var iframe = document.querySelector('iframe.giscus-frame');
+      if (iframe || ++tries > 15) {
+        clearInterval(timer);
+        syncGiscus(theme);
+      }
+    }, 300);
+  }
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY) {
+      theme = e.newValue === 'dark' ? 'dark' : 'light';
+      setTheme(theme);
+    }
+  });
+})();
+</script>
+
+<style>
+.navbar-custom .theme-toggle a {
+  color: #fff;
+  padding: 20px 15px;
+}
+.navbar-custom.invert .theme-toggle a,
+.navbar-custom.is-fixed .theme-toggle a {
+  color: #404040;
+}
+.theme-toggle .theme-icon::before { content: "\263E"; font-size: 15px; } /* moon */
+html[data-theme="dark"] .theme-toggle .theme-icon::before { content: "\2600"; } /* sun */
+
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body,
+html[data-theme="dark"] .search-page {
+  background: #161b22;
+  color: #d8dee4;
+}
+html[data-theme="dark"] a,
+html[data-theme="dark"] .post-container a,
+html[data-theme="dark"] .post-preview > a,
+html[data-theme="dark"] .post-preview > .post-meta > a,
+html[data-theme="dark"] footer .copyright a {
+  color: #6cc4dd;
+}
+html[data-theme="dark"] a:hover,
+html[data-theme="dark"] a:focus {
+  color: #9be0f2;
+}
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] .section-heading,
+html[data-theme="dark"] .post-preview > a:hover > .post-title,
+html[data-theme="dark"] .post-preview > a:focus > .post-title,
+html[data-theme="dark"] .post-preview > a:hover > .post-subtitle,
+html[data-theme="dark"] .post-preview > a:focus > .post-subtitle {
+  color: #e6edf3;
+}
+html[data-theme="dark"] .post-preview > a > .post-title,
+html[data-theme="dark"] .post-preview > a > .post-subtitle {
+  color: #e6edf3;
+}
+html[data-theme="dark"] .post-preview > .post-meta,
+html[data-theme="dark"] .post-content-preview,
+html[data-theme="dark"] blockquote,
+html[data-theme="dark"] .post-container h4,
+html[data-theme="dark"] .post-container h5,
+html[data-theme="dark"] .post-container h6,
+html[data-theme="dark"] footer {
+  color: #8b949e;
+}
+html[data-theme="dark"] .post-container h2::before,
+html[data-theme="dark"] hr,
+html[data-theme="dark"] hr.small,
+html[data-theme="dark"] table,
+html[data-theme="dark"] th,
+html[data-theme="dark"] td,
+html[data-theme="dark"] .friend-item {
+  border-color: #30363d;
+}
+html[data-theme="dark"] pre {
+  background: #282c34;
+  border: 1px solid #30363d;
+}
+html[data-theme="dark"] pre code {
+  background: transparent;
+  color: inherit;
+}
+html[data-theme="dark"] code,
+html[data-theme="dark"] kbd,
+html[data-theme="dark"] samp {
+  background: #22272e;
+  color: #e6edf3;
+}
+html[data-theme="dark"] .sidebar-container {
+  color: #a8b3bf;
+}
+html[data-theme="dark"] .sidebar-container h5,
+html[data-theme="dark"] .sidebar-container h5 a {
+  color: #8b949e !important;
+}
+html[data-theme="dark"] .sidebar-container a {
+  color: #6cc4dd !important;
+}
+html[data-theme="dark"] .sidebar-container a:hover,
+html[data-theme="dark"] .sidebar-container a:active {
+  color: #9be0f2 !important;
+}
+html[data-theme="dark"] .sidebar-container .tags a {
+  border-color: #6e7681;
+}
+html[data-theme="dark"] .friend-name {
+  color: #e6edf3;
+}
+html[data-theme="dark"] .friend-desc {
+  color: #8b949e;
+}
+html[data-theme="dark"] .friend-main:hover .friend-name {
+  color: #6cc4dd;
+}
+html[data-theme="dark"] #tag_cloud a,
+html[data-theme="dark"] #tag_cloud .tag {
+  background: #22272e;
+  color: #c9d1d9;
+}
+html[data-theme="dark"] #tag_cloud a.tag-button--all,
+html[data-theme="dark"] #tag_cloud .tag.tag-button--all {
+  color: #6cc4dd !important;
+}
+html[data-theme="dark"] #tag_cloud a.tag-button--all:hover,
+html[data-theme="dark"] #tag_cloud a.tag-button--all:active,
+html[data-theme="dark"] #tag_cloud a.tag-button--all.focus {
+  background-color: #30363d !important;
+}
+html[data-theme="dark"] .tags a,
+html[data-theme="dark"] .tags .tag {
+  border-color: rgba(230, 237, 243, 0.5);
+  color: #e6edf3;
+}
+html[data-theme="dark"] .intro-header.style-text .site-heading,
+html[data-theme="dark"] .intro-header.style-text .post-heading,
+html[data-theme="dark"] .intro-header.style-text .page-heading,
+html[data-theme="dark"] .intro-header.style-text .tags a,
+html[data-theme="dark"] .intro-header.style-text .tags .tag {
+  color: #e6edf3;
+}
+html[data-theme="dark"] .navbar-custom.invert .navbar-brand,
+html[data-theme="dark"] .navbar-custom.invert .nav li a {
+  color: #e6edf3;
+}
+html[data-theme="dark"] .navbar-custom.is-fixed {
+  background-color: rgba(22, 27, 34, 0.95);
+  border-bottom: 1px solid #30363d;
+}
+html[data-theme="dark"] .navbar-custom.is-fixed .navbar-brand,
+html[data-theme="dark"] .navbar-custom.is-fixed .nav li a,
+html[data-theme="dark"] .navbar-custom .theme-toggle a {
+  color: #e6edf3;
+}
+html[data-theme="dark"] .navbar-custom.is-fixed .navbar-brand:hover,
+html[data-theme="dark"] .navbar-custom.is-fixed .nav li a:hover {
+  color: #6cc4dd;
+}
+html[data-theme="dark"] .search-page #search-input,
+html[data-theme="dark"] .search-page #search-results {
+  color: #e6edf3;
+}
+html[data-theme="dark"] .search-icon-close-container i {
+  color: #e6edf3;
+}
+</style>
