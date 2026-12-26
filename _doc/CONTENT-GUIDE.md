@@ -32,7 +32,8 @@ tags:
 | `date` | 发布时间，决定归档顺序 |
 | `last_modified_at` 或 `updated` | 可选；填写后文章与列表会显示「更新于」，并写入 sitemap 的 `lastmod` |
 | `author` | 可选；不填则显示站点名「知秋一葉」 |
-| `header-img` | 文章头图；同时用作首页缩略图和社交分享封面，建议填相对路径如 `img/home-bg.jpg` |
+| `header-img` | 文章头图；同时用作首页默认缩略图和社交分享封面，建议填相对路径如 `img/home-bg.jpg` |
+| `thumb-img` | 可选；单独指定首页列表缩略图，覆盖 `header-img`，不影响文章头图与分享封面 |
 | `pinned: true` | 首页第一页置顶，带「置顶」徽章 |
 | `tags` | 标签数组，用于归档筛选、精选标签和相关文章推荐 |
 | `mathjax: true` | 开启 LaTeX 公式渲染（行内 `$...$`，块级 `$$...$$`） |

@@ -12,7 +12,7 @@
 {% if seo_img contains '://' %}
   {% assign seo_img_abs = seo_img %}
 {% else %}
-  {% assign seo_img_abs = seo_img | remove_first: '/' | prepend: '/' | prepend: site.url %}
+  {% assign seo_img_abs = seo_img | prepend: '/' | replace: '//', '/' | prepend: site.url %}
 {% endif %}
 {% assign seo_url = site.url | append: site.baseurl | append: page.url %}
 

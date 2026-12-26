@@ -4,7 +4,7 @@ title:      "你好，我的博客"
 subtitle:   " \"Hello World\""
 date:       2026-12-21 12:00:00
 author:     "知秋一叶"
-header-img: "img/home-bg.jpg"
+header-img: "img/spongebob-cover.jpg"
 catalog: true
 tags:
 - Meta

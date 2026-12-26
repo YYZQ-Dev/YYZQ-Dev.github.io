@@ -31,7 +31,7 @@
     {% if og_img contains '://' %}
       {% assign og_img_abs = og_img %}
     {% else %}
-      {% assign og_img_abs = og_img | remove_first: '/' | prepend: '/' | prepend: site.url %}
+      {% assign og_img_abs = og_img | prepend: '/' | replace: '//', '/' | prepend: site.url %}
     {% endif %}
     <meta property="og:image" content="{{ og_img_abs }}">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">

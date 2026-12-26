@@ -1,12 +1,12 @@
 {% assign card_post = include.post %}
-{% assign card_thumb = card_post.header-img %}
+{% assign card_thumb = card_post.thumb-img | default: card_post.header-img %}
 <div class="post-preview">
     <a href="{{ card_post.url | prepend: site.baseurl }}">
         {% if card_thumb %}
         {% if card_thumb contains '://' %}
         <img class="post-thumb" src="{{ card_thumb }}" alt="" loading="lazy">
         {% else %}
-        <img class="post-thumb" src="{{ site.baseurl }}/{{ card_thumb | remove_first: '/' }}" alt="" loading="lazy">
+        <img class="post-thumb" src="{{ site.baseurl }}{{ card_thumb | prepend: '/' | replace: '//', '/' }}" alt="" loading="lazy">
         {% endif %}
         {% endif %}
         <h2 class="post-title">
