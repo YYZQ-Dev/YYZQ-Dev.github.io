@@ -8,16 +8,26 @@
     header.intro-header{
         position: relative;
         z-index: 0;
-        background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}');
+        {% if page.header-bg-css %}
         background: {{ page.header-bg-css }};
+        {% else %}
+        background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}');
+        background-size: cover;
+        background-position: center;
+        {% endif %}
     }
 
     {% if page.header-mask %}
+      {% assign mask_opacity = page.header-mask %}
+    {% elsif include.type == 'post' %}
+      {% assign mask_opacity = 0.28 %}
+    {% endif %}
+    {% if mask_opacity %}
     header.intro-header .header-mask{
         width: 100%;
         height: 100%;
         position: absolute;
-        background: rgba(0,0,0, {{ page.header-mask }});
+        background: rgba(0,0,0, {{ mask_opacity }});
     }
     {% endif %}
 
@@ -68,6 +78,9 @@
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
                 <div class="post-heading">
                     <div class="tags">
+                        {% for cat in page.categories %}
+                        <a class="tag tag-category" href="{{ site.baseurl }}/archive/?category={{ cat | url_encode }}" title="分类：{{ cat }}">{{ cat }}</a>
+                        {% endfor %}
                         {% for tag in page.tags %}
                         <a class="tag" href="{{ site.baseurl }}/archive/?tag={{ tag | url_encode }}" title="{{ tag }}">{{ tag }}</a>
                         {% endfor %}
@@ -109,6 +122,9 @@
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
                 <div class="post-heading">
                     <div class="tags">
+                        {% for cat in page.categories %}
+                        <a class="tag tag-category" href="{{ site.baseurl }}/archive/?category={{ cat | url_encode }}" title="分类：{{ cat }}">{{ cat }}</a>
+                        {% endfor %}
                         {% for tag in page.tags %}
                         <a class="tag" href="{{ site.baseurl }}/archive/?tag={{ tag | url_encode }}" title="{{ tag }}">{{ tag }}</a>
                         {% endfor %}

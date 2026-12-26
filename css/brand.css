@@ -386,9 +386,236 @@ html[data-theme="dark"] .share-tip {
   color: #6cc4dd;
 }
 
+/* =========================================================
+   视觉层级与阅读体验整体优化
+   ========================================================= */
+
+/* 首页文章列表：标题 / 摘要 / 元信息层次 */
+.postlist-container > .post-preview {
+  padding: 6px 0 2px;
+}
+.postlist-container > .post-preview > a > .post-title {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+.postlist-container > .post-preview .post-content-preview {
+  font-style: normal;
+  line-height: 1.75;
+  color: #777777;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.post-preview > .post-meta {
+  font-style: normal;
+  font-size: 13px;
+  color: #8b949e;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+.post-preview .post-thumb {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* 文章头与正文层级 */
+.post-heading h1 {
+  font-weight: 700;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+.post-heading .subheading {
+  opacity: 0.92;
+}
+.post-heading .tag-category {
+  background: rgba(0, 133, 161, 0.85);
+  color: #ffffff;
+  border-color: transparent;
+}
+.post-container h2 {
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid #eeeeee;
+}
+.post-container img:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.post-container pre.highlight {
+  border-radius: 6px;
+  overflow-x: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+@media (max-width: 767px) {
+  .post-container table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* 归档筛选区 */
+.archive-filters {
+  padding: 1.2em 1.4em;
+  margin: 1.6em 0 1.8em;
+  background: #fafafa;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+}
+.filter-group + .filter-group {
+  margin-top: 1em;
+  padding-top: 1em;
+  border-top: 1px dashed #e4e4e4;
+}
+.filter-title {
+  display: inline-block;
+  min-width: 3.2em;
+  font-size: 13px;
+  font-weight: 600;
+  color: #777777;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.filter-group .tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  vertical-align: middle;
+}
+.filter-group .tags a {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 4px 10px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  color: #555555;
+  background: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.filter-group .tags a sup {
+  color: #999999;
+  margin-left: 3px;
+  font-size: 10px;
+}
+.filter-group .tags a:hover,
+.filter-group .tags a:focus,
+.filter-group .tags a.focus {
+  color: #0085a1;
+  border-color: #0085a1;
+  text-decoration: none;
+}
+.filter-group .tags a.focus {
+  background: #eef7f9;
+  font-weight: 500;
+}
+.filter-group .tags a.focus,
+.filter-group .tags a.focus sup {
+  color: #0085a1 !important;
+}
+.archive-empty {
+  padding: 2em 0;
+  text-align: center;
+  color: #8b949e;
+  font-size: 14px;
+}
+.mini-post-list .listing-seperator .tag-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #555555;
+}
+
+/* 分页与搜索结果 */
+.pager li > a,
+.pager li > span {
+  border: 1px solid #eaeaea;
+  border-radius: 4px;
+  color: #0085a1;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.pager li > a:hover,
+.pager li > a:focus {
+  background-color: #eef7f9;
+  border-color: #0085a1;
+}
+.search-date {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #8b949e;
+}
+
+/* 夜间主题：视觉层级增强部分 */
+html[data-theme="dark"] .postlist-container > .post-preview .post-content-preview {
+  color: #8b949e;
+}
+html[data-theme="dark"] .post-preview > .post-meta,
+html[data-theme="dark"] .filter-title,
+html[data-theme="dark"] .filter-group .tags a sup,
+html[data-theme="dark"] .search-date {
+  color: #8b949e;
+}
+html[data-theme="dark"] .post-heading .tag-category {
+  background: #1f6f80;
+  color: #ffffff;
+}
+html[data-theme="dark"] .post-container h2 {
+  border-bottom-color: #30363d;
+}
+html[data-theme="dark"] .post-container img:hover,
+html[data-theme="dark"] .post-preview .post-thumb {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .post-container pre.highlight {
+  border: 1px solid #30363d;
+  box-shadow: none;
+}
+html[data-theme="dark"] .archive-filters {
+  background: #1c2128;
+  border-color: #30363d;
+}
+html[data-theme="dark"] .filter-group + .filter-group {
+  border-top-color: #30363d;
+}
+html[data-theme="dark"] .filter-group .tags a {
+  background: #22272e;
+  border-color: #30363d;
+  color: #c9d1d9;
+}
+html[data-theme="dark"] .filter-group .tags a:hover,
+html[data-theme="dark"] .filter-group .tags a:focus,
+html[data-theme="dark"] .filter-group .tags a.focus {
+  color: #6cc4dd;
+  border-color: #6cc4dd;
+}
+html[data-theme="dark"] .filter-group .tags a.focus {
+  background: #1d2d33;
+}
+html[data-theme="dark"] .filter-group .tags a.focus,
+html[data-theme="dark"] .filter-group .tags a.focus sup {
+  color: #6cc4dd !important;
+}
+html[data-theme="dark"] .mini-post-list .listing-seperator .tag-text {
+  color: #c9d1d9;
+}
+html[data-theme="dark"] .pager li > a,
+html[data-theme="dark"] .pager li > span {
+  background: #22272e;
+  border-color: #30363d;
+  color: #6cc4dd;
+}
+html[data-theme="dark"] .pager li > a:hover,
+html[data-theme="dark"] .pager li > a:focus {
+  background: #1d2d33;
+  border-color: #6cc4dd;
+}
+
 /* 减少动态效果偏好 */
 @media (prefers-reduced-motion: reduce) {
   .post-preview .post-thumb,
+  .postlist-container > .post-preview > a > .post-title,
+  .filter-group .tags a,
+  .pager li > a,
   .brand-lightbox,
   .back-to-top,
   .share-btn {

@@ -3,9 +3,11 @@ layout:     post
 title:      "你好，我的博客"
 subtitle:   " \"Hello World\""
 date:       2026-12-21 12:00:00
-author:     "知秋一叶"
+author:     "知秋一葉"
 header-img: "img/spongebob-cover.jpg"
 catalog: true
+categories:
+- 随笔
 tags:
 - Meta
 ---

@@ -16,6 +16,8 @@ author: "知秋一叶"
 header-img: "img/home-bg.jpg"
 last_modified_at: 2026-12-28 20:00:00
 pinned: false
+categories:
+  - 学习
 tags:
   - 学习
   - 代码
@@ -35,6 +37,7 @@ tags:
 | `header-img` | 文章头图；同时用作首页默认缩略图和社交分享封面，建议填相对路径如 `img/home-bg.jpg` |
 | `thumb-img` | 可选；单独指定首页列表缩略图，覆盖 `header-img`，不影响文章头图与分享封面 |
 | `pinned: true` | 首页第一页置顶，带「置顶」徽章 |
+| `categories` | 分类数组，用于归档页的分类筛选与文章头部分类入口 |
 | `tags` | 标签数组，用于归档筛选、精选标签和相关文章推荐 |
 | `mathjax: true` | 开启 LaTeX 公式渲染（行内 `$...$`，块级 `$$...$$`） |
 | `no-catalog: true` | 关闭侧栏目录与移动端目录 |

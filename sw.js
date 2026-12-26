@@ -11,7 +11,7 @@
 // A namespace can prevent potential name conflicts and mis-deletion.
 const CACHE_NAMESPACE = 'main-'
 
-const CACHE = CACHE_NAMESPACE + 'network-first-v2';
+const CACHE = CACHE_NAMESPACE + 'network-first-v3';
 const PRECACHE_LIST = [
   "./",
   "./offline.html",
@@ -21,7 +21,8 @@ const PRECACHE_LIST = [
   "./js/snackbar.js",
   "./img/icon_wechat.png",
   "./css/hux-blog.min.css",
-  "./css/bootstrap.min.css"
+  "./css/bootstrap.min.css",
+  "./css/brand.css"
   // Add your own avatar / header images here, e.g. "./img/avatar.jpg".
   // Keep this list small: every entry is installed on first visit.
 ]
@@ -30,7 +31,7 @@ const PRECACHE_LIST = [
 const HOSTNAME_WHITELIST = [
   self.location.hostname
 ]
-const DEPRECATED_CACHES = ['precache-v1', 'runtime', 'main-precache-v1', 'main-runtime', 'main-precache-then-runtime']
+const DEPRECATED_CACHES = ['precache-v1', 'runtime', 'main-precache-v1', 'main-runtime', 'main-precache-then-runtime', 'main-network-first-v2']
 
 
 // The Util Function to hack URLs of intercepted requests
