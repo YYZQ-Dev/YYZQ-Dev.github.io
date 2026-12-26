@@ -34,7 +34,7 @@ Git 管的是四个区域，搞清楚它们，命令就不会乱：
 
 工作区、暂存区与版本库的关系如下图：
 
-![Git 基本概念：工作区、暂存区与版本库](img/in-post/git-basic-concepts.jpg)
+![Git 基本概念：工作区、暂存区与版本库](/img/in-post/git-basic-concepts.jpg)
 
 再加上远程仓库，一次完整的提交数据是这样流动的：
 
