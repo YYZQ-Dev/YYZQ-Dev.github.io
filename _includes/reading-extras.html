@@ -1,0 +1,156 @@
+<!-- Reading progress, back to top, code copy -->
+<style>
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: #0085a1;
+  z-index: 9999;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+html[data-theme="dark"] #reading-progress { background: #6cc4dd; }
+
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0085a1;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  font-size: 18px;
+  line-height: 38px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  z-index: 50;
+  user-select: none;
+}
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover { color: #005f73; }
+html[data-theme="dark"] .back-to-top {
+  background: rgba(34, 39, 46, 0.95);
+  color: #6cc4dd;
+  border-color: #30363d;
+}
+html[data-theme="dark"] .back-to-top:hover { color: #9be0f2; }
+
+pre.highlight { position: relative; }
+.code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #abb2bf;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(171, 178, 191, 0.35);
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s, border-color 0.2s;
+}
+pre.highlight:hover .code-copy,
+.code-copy:focus { opacity: 1; }
+.code-copy:hover { color: #fff; border-color: #6cc4dd; }
+.code-copy.copied { color: #98c379; border-color: #98c379; opacity: 1; }
+@media (hover: none) {
+  .code-copy { opacity: 1; }
+}
+</style>
+
+<div id="reading-progress" aria-hidden="true"></div>
+<button class="back-to-top" type="button" title="回到顶部" aria-label="回到顶部">&#8593;</button>
+
+<script>
+(function () {
+  function init() {
+    var bar = document.getElementById('reading-progress');
+    var topBtn = document.querySelector('.back-to-top');
+
+    function onScroll() {
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
+      if (bar) bar.style.width = pct + '%';
+      if (topBtn) topBtn.classList.toggle('visible', y > 300);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    if (topBtn) {
+      topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function getCodeText(code) {
+      var clone = code.cloneNode(true);
+      var linenos = clone.querySelectorAll('.lineno');
+      for (var i = 0; i < linenos.length; i++) linenos[i].parentNode.removeChild(linenos[i]);
+      var lines = clone.querySelectorAll('span.line');
+      if (lines.length) {
+        return Array.prototype.map.call(lines, function (l) { return l.textContent; }).join('\n');
+      }
+      return clone.textContent.replace(/\n$/, '');
+    }
+
+    var blocks = document.querySelectorAll('pre.highlight');
+    for (var j = 0; j < blocks.length; j++) {
+      (function (pre) {
+        var code = pre.querySelector('code');
+        if (!code) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy';
+        btn.textContent = '复制';
+        btn.setAttribute('aria-label', '复制代码');
+        btn.addEventListener('click', function () {
+          var text = getCodeText(code);
+          function done() {
+            btn.textContent = '已复制';
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.textContent = '复制';
+              btn.classList.remove('copied');
+            }, 1500);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(fallback);
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+        pre.appendChild(btn);
+      })(blocks[j]);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>

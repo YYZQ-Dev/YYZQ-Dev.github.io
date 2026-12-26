@@ -22,8 +22,11 @@ description: "「最好的记忆不如最淡的墨水」"
             {% endif %}
         </div>
     </a>
+    {% assign char_count = post.content | strip_html | strip_newlines | size %}
+    {% assign read_minutes = char_count | divided_by: 400 | plus: 1 %}
+    {% assign updated_at = post.last_modified_at | default: post.updated %}
     <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
+        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }} · 约 {{ read_minutes }} 分钟阅读{% if updated_at %} · 更新于 {{ updated_at | date: "%Y-%m-%d" }}{% endif %}
     </p>
 </div>
 <hr>

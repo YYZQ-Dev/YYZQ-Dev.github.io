@@ -83,7 +83,7 @@ giscus_theme: "light" # 评论区配色：light / dark / preferred_color_scheme 
 # Sidebar settings
 sidebar: true # whether or not using Sidebar.
 sidebar-about-description: "欢迎来到我的博客 <br> 记录技术与生活"
-sidebar-avatar: /img/avatar-hux.jpg # 换成你自己的头像（本地或绝对 URL）
+sidebar-avatar: /img/avatar.jpg # 换成你自己的头像（本地或绝对 URL）
 
 # Featured tags settings (侧栏标签云)
 featured-tags: true # 是否显示精选标签
