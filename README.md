@@ -1,6 +1,6 @@
 本站主题基于 Hux 的开源项目 Hux Blog，特此致谢。
 
-[知秋一葉](https://yyzq-dev.github.io)
+[知秋一葉](https://www.yyzq-dev.top)
 ================================
 
 [User Manual 👉](_doc/Manual.md)
