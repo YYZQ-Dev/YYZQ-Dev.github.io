@@ -1,0 +1,70 @@
+<section class="share-bar" aria-label="分享文章">
+  <span class="share-label">分享到</span>
+  <button type="button" class="share-btn" data-share="copy"><i class="fa fa-link"></i> 复制链接</button>
+  <a class="share-btn" data-share="weibo" href="#" target="_blank" rel="noopener noreferrer"><i class="fa fa-weibo"></i> 微博</a>
+  <a class="share-btn" data-share="qq" href="#" target="_blank" rel="noopener noreferrer"><i class="fa fa-qq"></i> QQ</a>
+  <button type="button" class="share-btn" data-share="wechat"><i class="fa fa-weixin"></i> 微信</button>
+  <span class="share-tip" aria-live="polite"></span>
+</section>
+<script>
+(function () {
+  var bar = document.querySelector('.share-bar');
+  if (!bar) return;
+  var tip = bar.querySelector('.share-tip');
+  var pageUrl = location.href.split('#')[0];
+  var ogTitle = document.querySelector('meta[property="og:title"]');
+  var ogImage = document.querySelector('meta[property="og:image"]');
+  var ogDesc = document.querySelector('meta[property="og:description"]');
+  var title = ogTitle ? ogTitle.content : document.title;
+  var pic = ogImage ? ogImage.content : '';
+  var desc = ogDesc ? ogDesc.content : '';
+  var u = encodeURIComponent(pageUrl);
+  var t = encodeURIComponent(title);
+  var p = encodeURIComponent(pic);
+
+  function showTip(msg) {
+    tip.textContent = msg;
+    clearTimeout(showTip.timer);
+    showTip.timer = setTimeout(function () { tip.textContent = ''; }, 3500);
+  }
+
+  var weibo = 'https://service.weibo.com/share/share.php?url=' + u + '&title=' + t + '&pic=' + p;
+  var qq = 'https://connect.qq.com/widget/shareqq/index.html?url=' + u + '&title=' + t + '&pics=' + p + '&desc=' + encodeURIComponent(desc);
+  var weiboLink = bar.querySelector('[data-share="weibo"]');
+  var qqLink = bar.querySelector('[data-share="qq"]');
+  if (weiboLink) weiboLink.href = weibo;
+  if (qqLink) qqLink.href = qq;
+
+  function copyLink() {
+    function done() { showTip('已复制链接，可直接粘贴分享'); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = pageUrl;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { showTip('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pageUrl).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  bar.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-share]');
+    if (!btn) return;
+    var kind = btn.getAttribute('data-share');
+    if (kind === 'copy') {
+      e.preventDefault();
+      copyLink();
+    } else if (kind === 'wechat') {
+      e.preventDefault();
+      showTip('请用手机微信打开本页，点右上角「···」分享给朋友');
+    }
+  });
+})();
+</script>
