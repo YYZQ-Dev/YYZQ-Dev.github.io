@@ -27,7 +27,13 @@
     <meta property="og:description"
         content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
     {% endcase %}
-    <meta property="og:image" content="{{ site.url }}{{ site.sidebar-avatar }}">
+    {% assign og_img = page.header-img | default: site.sidebar-avatar %}
+    {% if og_img contains '://' %}
+      {% assign og_img_abs = og_img %}
+    {% else %}
+      {% assign og_img_abs = og_img | remove_first: '/' | prepend: '/' | prepend: site.url %}
+    {% endif %}
+    <meta property="og:image" content="{{ og_img_abs }}">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
     <meta property="og:site_name" content="{{ site.SEOTitle }}">
 
@@ -41,6 +47,9 @@
 
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+
+    <!-- SEO structured data & Twitter Card -->
+    {% include seo.html %}
 
     <!-- Bootstrap Core CSS -->
     <link rel="stylesheet" href="{{ " /css/bootstrap.min.css" | prepend: site.baseurl }}">
@@ -66,5 +75,9 @@
     <script></script>
 
     {% include theme-toggle.html %}
+
+    <!-- Brand & Reading Enhancement CSS -->
+    <link rel="stylesheet" href="{{ "/css/brand.css" | prepend: site.baseurl }}">
+
     {% include reading-extras.html %}
 </head>

@@ -1,0 +1,34 @@
+{% assign card_post = include.post %}
+{% assign card_thumb = card_post.header-img %}
+<div class="post-preview">
+    <a href="{{ card_post.url | prepend: site.baseurl }}">
+        {% if card_thumb %}
+        {% if card_thumb contains '://' %}
+        <img class="post-thumb" src="{{ card_thumb }}" alt="" loading="lazy">
+        {% else %}
+        <img class="post-thumb" src="{{ site.baseurl }}/{{ card_thumb | remove_first: '/' }}" alt="" loading="lazy">
+        {% endif %}
+        {% endif %}
+        <h2 class="post-title">
+            {% if include.pinned %}<span class="post-pinned-badge">置顶</span>{% endif %}{{ card_post.title }}
+        </h2>
+        {% if card_post.subtitle %}
+        <h3 class="post-subtitle">
+            {{ card_post.subtitle }}
+        </h3>
+        {% endif %}
+        <div class="post-content-preview">
+            {% if card_post.lang == 'en' %}
+                {{ card_post.content | strip_html | truncate:300 }}
+            {% else %}
+                {{ card_post.content | strip_html | truncate:200 }}
+            {% endif %}
+        </div>
+    </a>
+    {% assign char_count = card_post.content | strip_html | strip_newlines | size %}
+    {% assign read_minutes = char_count | divided_by: 400 | plus: 1 %}
+    {% assign updated_at = card_post.last_modified_at | default: card_post.updated %}
+    <p class="post-meta">
+        Posted by {% if card_post.author %}{{ card_post.author }}{% else %}{{ site.title }}{% endif %} on {{ card_post.date | date: "%B %-d, %Y" }} · 约 {{ read_minutes }} 分钟阅读{% if updated_at %} · 更新于 {{ updated_at | date: "%Y-%m-%d" }}{% endif %}
+    </p>
+</div>

@@ -1,0 +1,23 @@
+{% assign latest_post = site.posts.first %}
+{% assign first_post = site.posts.last %}
+<section class="site-stats">
+    <h5>站点信息</h5>
+    <ul>
+        <li><span>文章</span><strong>{{ site.posts.size }} 篇</strong></li>
+        <li><span>标签</span><strong>{{ site.tags.size }} 个</strong></li>
+        <li><span>最近更新</span><strong>{{ latest_post.last_modified_at | default: latest_post.updated | default: latest_post.date | date: "%Y-%m-%d" }}</strong></li>
+        {% if first_post %}
+        <li><span>建站</span><strong><span class="site-days" data-since="{{ first_post.date | date: '%Y-%m-%d' }}">{{ first_post.date | date: "%Y-%m-%d" }}</span></strong></li>
+        {% endif %}
+    </ul>
+</section>
+<script>
+(function () {
+  var el = document.querySelector('.site-days');
+  if (!el) return;
+  var since = new Date(el.getAttribute('data-since') + 'T00:00:00');
+  if (isNaN(since.getTime())) return;
+  var days = Math.max(1, Math.floor((Date.now() - since.getTime()) / 86400000));
+  el.textContent = days + ' 天';
+})();
+</script>

@@ -3,32 +3,21 @@ layout: page
 description: "「最好的记忆不如最淡的墨水」"
 ---
 
-{% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">
-            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
-        <div class="post-content-preview">
-            {% if post.lang == 'en' %}
-                {{ post.content | strip_html | truncate:300 }}
-            {% else %}
-                {{ post.content | strip_html | truncate:200 }}
-            {% endif %}
-        </div>
-    </a>
-    {% assign char_count = post.content | strip_html | strip_newlines | size %}
-    {% assign read_minutes = char_count | divided_by: 400 | plus: 1 %}
-    {% assign updated_at = post.last_modified_at | default: post.updated %}
-    <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }} · 约 {{ read_minutes }} 分钟阅读{% if updated_at %} · 更新于 {{ updated_at | date: "%Y-%m-%d" }}{% endif %}
-    </p>
-</div>
+{% if paginator.page == 1 %}
+  {% assign pinned_posts = paginator.posts | where: "pinned", true %}
+  {% assign normal_posts = paginator.posts | where_exp: "item", "item.pinned != true" %}
+{% else %}
+  {% assign pinned_posts = site.posts | slice: 0, 0 %}
+  {% assign normal_posts = paginator.posts %}
+{% endif %}
+
+{% for post in pinned_posts %}
+{% include post-card.html post=post pinned=true %}
+<hr>
+{% endfor %}
+
+{% for post in normal_posts %}
+{% include post-card.html post=post %}
 <hr>
 {% endfor %}
 
@@ -37,12 +26,12 @@ description: "「最好的记忆不如最淡的墨水」"
 <ul class="pager">
     {% if paginator.previous_page %}
     <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
+        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; 更新的文章</a>
     </li>
     {% endif %}
     {% if paginator.next_page %}
     <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
+        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">更早的文章 &rarr;</a>
     </li>
     {% endif %}
 </ul>

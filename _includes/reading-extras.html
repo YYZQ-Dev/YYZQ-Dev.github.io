@@ -154,3 +154,115 @@ pre.highlight:hover .code-copy,
   else init();
 })();
 </script>
+
+<script>
+(function () {
+  function init() {
+    // 图片灯箱 + 懒加载
+    var lb = document.createElement('div');
+    lb.className = 'brand-lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = '<button type="button" class="lb-close" aria-label="关闭大图">&times;</button><img alt=""><div class="lb-caption"></div>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('img');
+    var lbCaption = lb.querySelector('.lb-caption');
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      document.body.classList.remove('no-scroll');
+    }
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb || e.target.classList.contains('lb-close')) closeLightbox();
+    });
+
+    var imgs = document.querySelectorAll('.post-container img');
+    for (var i = 0; i < imgs.length; i++) {
+      (function (img) {
+        if (img.closest('a')) return;
+        img.setAttribute('loading', 'lazy');
+        img.classList.add('zoomable');
+        img.addEventListener('click', function () {
+          lbImg.src = img.currentSrc || img.src;
+          lbImg.alt = img.alt || '';
+          lbCaption.textContent = img.alt || '';
+          lb.classList.add('open');
+          document.body.classList.add('no-scroll');
+        });
+      })(imgs[i]);
+    }
+
+    // 移动端折叠目录（小于 1200px）
+    var mobileToc = document.querySelector('.mobile-toc');
+    if (mobileToc) {
+      var container = document.querySelector('.post-container.active') || document.querySelector('.post-container');
+      var list = mobileToc.querySelector('.mobile-toc-list');
+      var headings = container ? container.querySelectorAll('h1,h2,h3,h4') : [];
+      for (var h = 0; h < headings.length; h++) {
+        var node = headings[h];
+        if (!node.id) continue;
+        var li = document.createElement('li');
+        li.className = node.tagName.toLowerCase() + '_nav';
+        var a = document.createElement('a');
+        a.href = '#' + node.id;
+        a.textContent = node.textContent;
+        a.addEventListener('click', function (e) {
+          var target = document.getElementById(this.getAttribute('href').slice(1));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+        li.appendChild(a);
+        list.appendChild(li);
+      }
+      if (list.children.length > 0) {
+        mobileToc.hidden = false;
+        var toggle = mobileToc.querySelector('.mobile-toc-toggle');
+        toggle.addEventListener('click', function () {
+          var expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          list.style.display = expanded ? 'none' : 'block';
+        });
+      }
+    }
+
+    // Giscus 加载超时提示（网络无法访问 GitHub / giscus.app 时）
+    var giscusBox = document.querySelector('.comment .giscus');
+    if (giscusBox) {
+      var tip = document.createElement('div');
+      tip.className = 'giscus-fallback';
+      tip.innerHTML = '评论区加载超时：当前网络可能无法访问 GitHub / giscus.app。可稍后重试或切换网络。' +
+        '<br><button type="button">重新加载</button>';
+      tip.querySelector('button').addEventListener('click', function () { location.reload(); });
+      giscusBox.parentNode.appendChild(tip);
+      setTimeout(function () {
+        if (!document.querySelector('iframe.giscus-frame')) tip.classList.add('show');
+      }, 12000);
+    }
+
+    // 键盘快捷键：/ 搜索，Esc 关闭大图或搜索层
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (lb.classList.contains('open')) { closeLightbox(); return; }
+        if (document.querySelector('.search-page.search-active')) {
+          var closeBtn = document.querySelector('.search-icon-close');
+          if (closeBtn) closeBtn.click();
+          return;
+        }
+      }
+      var tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === '/') {
+        var openBtn = document.querySelector('.search-icon a');
+        if (openBtn && !document.querySelector('.search-page.search-active')) {
+          e.preventDefault();
+          openBtn.click();
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>

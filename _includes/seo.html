@@ -1,0 +1,64 @@
+{% comment %}
+    SEO structured data (JSON-LD) and Twitter Card.
+    Open Graph tags and canonical URL are in head.html.
+{% endcomment %}
+{% if page.title %}
+  {% assign seo_title = page.title | append: ' - ' | append: site.SEOTitle %}
+{% else %}
+  {% assign seo_title = site.SEOTitle %}
+{% endif %}
+{% assign seo_desc = page.description | default: site.description %}
+{% assign seo_img = page.header-img | default: site.sidebar-avatar %}
+{% if seo_img contains '://' %}
+  {% assign seo_img_abs = seo_img %}
+{% else %}
+  {% assign seo_img_abs = seo_img | remove_first: '/' | prepend: '/' | prepend: site.url %}
+{% endif %}
+{% assign seo_url = site.url | append: site.baseurl | append: page.url %}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo_title | escape }}">
+<meta name="twitter:description" content="{{ seo_desc | escape }}">
+<meta name="twitter:image" content="{{ seo_img_abs | escape }}">
+
+{% if page.layout == 'post' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {{ seo_url | jsonify }},
+  "headline": {{ page.title | jsonify }},
+  "description": {{ seo_desc | jsonify }},
+  "image": {{ seo_img_abs | jsonify }},
+  "datePublished": {{ page.date | date: "%Y-%m-%d" | jsonify }},
+  {% assign seo_modified = page.last_modified_at | default: page.updated | default: page.date %}
+  "dateModified": {{ seo_modified | date: "%Y-%m-%d" | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": {{ site.title | jsonify }},
+    "url": {{ site.url | append: site.baseurl | append: '/' | jsonify }}
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": {{ site.title | jsonify }}
+  },
+  "keywords": {{ page.tags | join: ', ' | jsonify }}
+}
+</script>
+{% else %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ site.SEOTitle | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "url": {{ site.url | append: site.baseurl | append: '/' | jsonify }},
+  "image": {{ seo_img_abs | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": {{ site.title | jsonify }}
+  },
+  "inLanguage": "zh-CN"
+}
+</script>
+{% endif %}

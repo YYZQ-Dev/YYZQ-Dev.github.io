@@ -1,0 +1,340 @@
+/* =========================================================
+   知秋一葉 · 品牌与阅读增强样式
+   独立样式文件，不改动 hux-blog.min.css
+   ========================================================= */
+
+/* 中文排版优化 */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.85;
+}
+.post-container {
+  font-size: 16px;
+}
+.post-container p {
+  margin: 0 0 1.35em;
+  line-height: 1.9;
+}
+.post-container h2,
+.post-container h3,
+.post-container h4 {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+.post-container h2 {
+  margin-top: 2em;
+  margin-bottom: 0.8em;
+}
+.post-container h3 {
+  margin-top: 1.6em;
+}
+.post-container blockquote {
+  border-left: 3px solid #0085a1;
+  background: #f8f9fa;
+  padding: 0.6em 1.2em;
+  margin: 1.6em 0;
+  font-style: normal;
+  color: #555555;
+}
+.post-container blockquote p:last-child {
+  margin-bottom: 0;
+}
+.post-container ul,
+.post-container ol {
+  line-height: 1.85;
+}
+.post-container li {
+  margin-bottom: 0.35em;
+}
+.post-container table {
+  font-size: 14px;
+}
+.post-container img {
+  border-radius: 6px;
+}
+.post-container hr {
+  margin: 2.4em 0;
+}
+
+/* 首页文章卡片：封面缩略图与置顶徽章 */
+.post-preview {
+  position: relative;
+}
+.post-preview::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.post-preview .post-thumb {
+  float: right;
+  width: 150px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 26px 0 6px 20px;
+  border: 1px solid #eeeeee;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.post-preview > a:hover .post-thumb {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+.post-pinned-badge {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 3px;
+  background: #0085a1;
+  color: #ffffff;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+@media (max-width: 767px) {
+  .post-preview .post-thumb {
+    width: 100px;
+    height: 72px;
+    margin: 18px 0 6px 14px;
+  }
+}
+
+/* 图片灯箱 */
+.zoomable {
+  cursor: zoom-in;
+}
+.brand-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+.brand-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+.brand-lightbox img {
+  max-width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+.brand-lightbox .lb-caption {
+  color: #e6edf3;
+  font-size: 13px;
+  margin-top: 12px;
+  text-align: center;
+}
+.brand-lightbox .lb-close {
+  position: absolute;
+  top: 14px;
+  right: 22px;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 相关文章推荐 */
+.related-posts {
+  margin: 2.5em 0 1.5em;
+  padding: 1.1em 1.4em;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  background: #fafafa;
+}
+.related-posts h5 {
+  margin: 0 0 0.7em;
+  color: #777777;
+  letter-spacing: 0.05em;
+}
+.related-posts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.related-posts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0.45em 0;
+  border-top: 1px dashed #e4e4e4;
+}
+.related-posts li:first-child {
+  border-top: 0;
+}
+.related-posts a {
+  text-decoration: none;
+}
+.related-posts time {
+  color: #999999;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 侧栏站点信息卡片 */
+.site-stats {
+  margin: 1.4em 0;
+}
+.site-stats h5 {
+  color: #a3a3a3;
+  padding-bottom: 0.6em;
+}
+.site-stats ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.site-stats li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3em 0;
+  font-size: 13px;
+  border-bottom: 1px dashed #ececec;
+}
+.site-stats li:last-child {
+  border-bottom: 0;
+}
+.site-stats strong {
+  color: #404040;
+  font-weight: 500;
+}
+
+/* 移动端折叠目录（<1200px 显示，与桌面侧栏目录互补） */
+.mobile-toc {
+  margin: 0 0 1.5em;
+}
+.mobile-toc-toggle {
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: 13px;
+  color: #0085a1;
+  background: #f5f9fa;
+  border: 1px solid #d7e7ea;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.mobile-toc-list {
+  list-style: none;
+  padding: 8px 12px;
+  margin: 8px 0 0;
+  border: 1px solid #eaeaea;
+  border-radius: 4px;
+  background: #fafafa;
+}
+.mobile-toc-list a {
+  display: block;
+  padding: 4px 0;
+  font-size: 13px;
+  text-decoration: none;
+}
+.mobile-toc-list .h3_nav,
+.mobile-toc-list .h4_nav {
+  padding-left: 12px;
+}
+.mobile-toc[hidden] {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .mobile-toc {
+    display: none;
+  }
+}
+
+/* Giscus 加载超时提示 */
+.giscus-fallback {
+  display: none;
+  margin-top: 1em;
+  padding: 14px 16px;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  background: #fafafa;
+  font-size: 13px;
+  color: #666666;
+  line-height: 1.7;
+}
+.giscus-fallback.show {
+  display: block;
+}
+.giscus-fallback button {
+  margin-top: 8px;
+  padding: 4px 12px;
+  font-size: 12px;
+  border: 1px solid #cccccc;
+  background: #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* 夜间主题适配 */
+html[data-theme="dark"] .post-container blockquote {
+  background: #22272e;
+  border-left-color: #6cc4dd;
+  color: #c9d1d9;
+}
+html[data-theme="dark"] .post-preview .post-thumb {
+  border-color: #30363d;
+}
+html[data-theme="dark"] .post-pinned-badge {
+  background: #6cc4dd;
+  color: #161b22;
+}
+html[data-theme="dark"] .related-posts,
+html[data-theme="dark"] .giscus-fallback {
+  background: #1c2128;
+  border-color: #30363d;
+}
+html[data-theme="dark"] .related-posts h5,
+html[data-theme="dark"] .related-posts time,
+html[data-theme="dark"] .site-stats h5,
+html[data-theme="dark"] .giscus-fallback {
+  color: #8b949e;
+}
+html[data-theme="dark"] .related-posts li,
+html[data-theme="dark"] .site-stats li {
+  border-color: #30363d;
+}
+html[data-theme="dark"] .site-stats strong {
+  color: #e6edf3;
+}
+html[data-theme="dark"] .mobile-toc-toggle {
+  background: #22272e;
+  border-color: #30363d;
+  color: #6cc4dd;
+}
+html[data-theme="dark"] .mobile-toc-list {
+  background: #1c2128;
+  border-color: #30363d;
+}
+html[data-theme="dark"] .giscus-fallback button {
+  background: #22272e;
+  color: #e6edf3;
+  border-color: #30363d;
+}
+html[data-theme="dark"] .post-container hr {
+  border-color: #30363d;
+}
+
+/* 减少动态效果偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .post-preview .post-thumb,
+  .brand-lightbox,
+  .back-to-top {
+    transition: none;
+  }
+}
