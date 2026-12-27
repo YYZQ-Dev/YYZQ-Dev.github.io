@@ -13,7 +13,7 @@ title: "文章标题"
 subtitle: "可选的副标题"
 date: 2026-12-27 12:00:00
 author: "知秋一叶"
-header-img: "img/home-bg.jpg"
+header-img: "img/home-bg-sky.jpg"
 last_modified_at: 2026-12-28 20:00:00
 pinned: false
 categories:
@@ -34,7 +34,7 @@ tags:
 | `date` | 发布时间，决定归档顺序 |
 | `last_modified_at` 或 `updated` | 可选；填写后文章与列表会显示「更新于」，并写入 sitemap 的 `lastmod` |
 | `author` | 可选；不填则显示站点名「知秋一葉」 |
-| `header-img` | 文章头图；同时用作首页默认缩略图和社交分享封面，建议填相对路径如 `img/home-bg.jpg` |
+| `header-img` | 文章头图；同时用作首页默认缩略图和社交分享封面，建议填相对路径如 `img/home-bg-sky.jpg` |
 | `thumb-img` | 可选；单独指定首页列表缩略图，覆盖 `header-img`，不影响文章头图与分享封面 |
 | `pinned: true` | 首页第一页置顶，带「置顶」徽章 |
 | `categories` | 分类数组，用于归档页的分类筛选与文章头部分类入口 |
