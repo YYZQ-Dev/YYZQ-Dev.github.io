@@ -24,9 +24,6 @@
 <!-- Custom Theme JavaScript -->
 <script src="{{ "/js/hux-blog.min.js" | prepend: site.baseurl }}"></script>
 
-<!-- Simple Jekyll Search -->
-<script src="{{ "/js/simple-jekyll-search.min.js" | prepend: site.baseurl }}"></script>
-
 <!-- Service Worker -->
 {% if site.service-worker %}
 <script src="{{ "/js/snackbar.js" | prepend: site.baseurl }}"></script>
@@ -235,36 +232,16 @@
 </script>
 {% endif %}
 
-<!-- Simple Jekyll Search -->
+<!-- Site Search -->
 <script>
-    // https://stackoverflow.com/questions/1912501/unescape-html-entities-in-javascript
-    function htmlDecode(input) {
-        var e = document.createElement('textarea');
-        e.innerHTML = input;
-        // handle case of empty input
-        return e.childNodes.length === 0 ? "" : e.childNodes[0].nodeValue;
-    }
-
-    SimpleJekyllSearch({
-        searchInput: document.getElementById('search-input'),
-        resultsContainer: document.getElementById('search-results'),
-        json: "{{ '/search.json' | prepend: site.baseurl }}",
-        searchResultTemplate: '<div class="post-preview item"><a href="{url}"><h2 class="post-title">{title}</h2><h3 class="post-subtitle">{subtitle}</h3><div class="post-content-preview">{excerpt}</div><time class="search-date">{date_short}</time><hr></a></div>',
+    window.SITE_SEARCH = {
+        url: "{{ '/search.json' | prepend: site.baseurl | replace: '//', '/' }}",
         noResultsText: '没有找到相关文章',
-        limit: 50,
-        fuzzy: false,
-        // a hack to get escaped subtitle unescaped. for some reason, 
-        // post.subtitle w/o escape filter nuke entire search.
-        templateMiddleware: function (prop, value, template) {
-            if (prop === 'subtitle' || prop === 'title') {
-                if (value.indexOf("code")) {
-                    return htmlDecode(value);
-                } else {
-                    return value;
-                }
-            }
-        }
-    });
+        errorText: '搜索索引加载失败，请稍后重试',
+        limit: 50
+    };
+</script>
+<script src="{{ "/js/site-search.js" | prepend: site.baseurl | replace: '//', '/' }}"></script>
 
     $(document).ready(function () {
         var $searchPage = $('.search-page');
