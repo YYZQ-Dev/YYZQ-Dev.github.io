@@ -9,5 +9,5 @@
 
 ##### 联系方式
 
-- 邮箱：[3014732944@qq.com](mailto:3014732944@qq.com)
+- 邮箱：[3014732944@qq.com](https://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=3014732944@qq.com)
 
